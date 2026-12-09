@@ -99,6 +99,7 @@ $("#cartList").addEventListener("click", e => {
 const setDrawer = o => { $("#drawer").classList.toggle("open", o); $("#drawer").setAttribute("aria-hidden", !o); };
 document.querySelectorAll("[data-cart]").forEach(b => b.onclick = () => setDrawer(true));
 $("#closeCart").onclick = () => setDrawer(false);
+addEventListener("keydown", e => { if(e.key === "Escape") setDrawer(false); });
 $("#clearCart").onclick = () => { cart = {}; save("cart", cart); renderCart(); };
 $("#checkout").onclick = () => {
   if(!Object.keys(cart).length) return toast("Panier vide");
